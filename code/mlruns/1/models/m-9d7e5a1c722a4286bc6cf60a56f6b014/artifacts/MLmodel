@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/welcome/OneDrive/Desktop/mlops-breast-cancer/code/mlruns/1/models/m-9d7e5a1c722a4286bc6cf60a56f6b014/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+    skops_trusted_types: null
+mlflow_version: 3.10.1
+model_id: m-9d7e5a1c722a4286bc6cf60a56f6b014
+model_size_bytes: 251733
+model_uuid: m-9d7e5a1c722a4286bc6cf60a56f6b014
+prompts: null
+run_id: 0bf112bb8745434eac58e52cd8ccb1d6
+utc_time_created: '2026-03-19 19:29:30.553029'

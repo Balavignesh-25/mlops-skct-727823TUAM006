@@ -1,0 +1,50 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+
+experiment_name: SKCT_727823TUAM006_BreastCancerPipeline
+display_name: breast-cancer-tumor-pipeline
+
+settings:
+  default_compute: azureml:cpu-cluster-1   
+  continue_on_step_failure: false
+
+jobs:
+  data_prep:
+    type: command
+    code: .
+    command: >-
+      python data_prep.py
+      --output_train_data ${{outputs.train_data}}
+      --output_test_data ${{outputs.test_data}}
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1
+    outputs:
+      train_data:
+        type: uri_file
+      test_data:
+        type: uri_file
+
+  train:
+    type: command
+    code: .
+    command: >-
+      python train_pipeline.py
+      --train_data ${{inputs.train_data}}
+      --output_model ${{outputs.model}}
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1
+    inputs:
+      train_data: ${{parent.jobs.data_prep.outputs.train_data}}
+    outputs:
+      model:
+        type: uri_file
+
+  evaluate:
+    type: command
+    code: .
+    command: >-
+      python evaluate.py
+      --test_data ${{inputs.test_data}}
+      --model_path ${{inputs.model}}
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu:1
+    inputs:
+      test_data: ${{parent.jobs.data_prep.outputs.test_data}}
+      model: ${{parent.jobs.train.outputs.model}}
